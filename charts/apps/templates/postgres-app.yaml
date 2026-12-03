@@ -35,7 +35,7 @@ spec:
     namespace: {{ default .Release.Namespace .Values.destination.namespace }}
   ignoreDifferences:
     - kind: Secret
-      name: {{ include "common.names.fullname" $ }}-postgresq
+      name: {{ include "common.names.fullname" $ }}-postgresql
       namespace: {{ default .Release.Namespace .Values.destination.namespace }}
       jqPathExpressions:
         - .data.password
@@ -44,4 +44,6 @@ spec:
     automated:
       prune: true
       selfHeal: true
+    syncOptions:
+      - RespectIgnoreDifferences=true
 {{ end }}
